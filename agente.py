@@ -5,20 +5,19 @@ from ollama import Client
 
 load_dotenv()
 
-LLM_ENDERECO: str = os.getenv("OLLAMA_LINK", "https://llm-internal.softex:9001")
-MODELO: str = os.getenv("MODELO", "qwen3.5:9b-q4_K_M")
+LLM_ENDERECO: str = os.getenv("OLLAMA_LINK")
+MODELO: str = os.getenv("MODELO")
 
-client: Client = Client(host=LLM_ENDERECO, verify=False, timeout=120.0)
+client: Client = Client(host=LLM_ENDERECO, verify=False)
 
 print(f"rodando no endereco: {LLM_ENDERECO} \nModelo: {MODELO}")
 
 def perguntas_user():
-    entrada: str = input("Digite sua mensagem: ")
-    return entrada
+    return "Diga apenas: OK"
 
 
 def chat_ollama():
-    input = "diga apenas: OK"
+    input = perguntas_user()
     print("Enviando dados para LLM...")
     
     try:
@@ -27,7 +26,7 @@ def chat_ollama():
             messages=[
                 {
                     "role":"system",
-                    "content":"Você é um cara legal"
+                    "content":"Você é um agente de teste."
                 },
                 {
                     "role":"user",
